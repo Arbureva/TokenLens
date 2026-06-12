@@ -1,0 +1,14 @@
+# Node / VSCode
+node_modules/
+vscode/dist/
+*.vsix
+
+# Gradle / JetBrains
+jetbrains/build/
+jetbrains/.gradle/
+jetbrains/.intellijPlatform/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store

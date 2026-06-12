@@ -1,0 +1,88 @@
+{
+  "name": "tokenlens",
+  "displayName": "TokenLens — 选区 Token 计数器",
+  "description": "选中即透视:实时在状态栏显示选区/文件的 LLM token 数。支持 o200k_base 与 cl100k_base 词表一键切换,多光标多选区,中英文混排精确计数。写 Prompt、控上下文预算、估 API 费用的必备小工具。",
+  "version": "0.2.0",
+  "publisher": "local-user",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_GITHUB_USERNAME/tokenlens"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR_GITHUB_USERNAME/tokenlens/issues"
+  },
+  "icon": "icon.png",
+  "keywords": [
+    "token",
+    "tokenizer",
+    "tiktoken",
+    "llm",
+    "gpt",
+    "openai",
+    "prompt",
+    "count",
+    "字数",
+    "分词"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "galleryBanner": {
+    "color": "#312e81",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tokenlens.switchEncoding",
+        "title": "TokenLens: 切换分词器 (o200k / cl100k)"
+      },
+      {
+        "command": "tokenlens.countWholeFile",
+        "title": "TokenLens: 统计整个文件的 token 数"
+      }
+    ],
+    "configuration": {
+      "title": "TokenLens",
+      "properties": {
+        "tokenlens.encoding": {
+          "type": "string",
+          "enum": [
+            "o200k_base",
+            "cl100k_base"
+          ],
+          "default": "o200k_base",
+          "enumDescriptions": [
+            "GPT-4o / GPT-4.1 系列词表",
+            "GPT-4 / GPT-3.5 系列词表"
+          ],
+          "description": "使用的分词词表。"
+        },
+        "tokenlens.maxChars": {
+          "type": "number",
+          "default": 2000000,
+          "description": "为防止卡顿,超过此字符数的选区不做精确计数。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.js --bundle --platform=node --external:vscode --outfile=dist/extension.js --minify"
+  },
+  "dependencies": {
+    "gpt-tokenizer": "^3.4.0"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.1"
+  }
+}

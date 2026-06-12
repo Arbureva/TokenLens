@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#312e81"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+    <clipPath id="lensClip">
+      <circle cx="56" cy="54" r="30"/>
+    </clipPath>
+  </defs>
+
+  <!-- 背景圆角方 -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+
+  <!-- 镜外:模糊的小 token 点,表示未聚焦的文本 -->
+  <g fill="#ffffff" opacity="0.28">
+    <rect x="92" y="30" width="14" height="8" rx="4"/>
+    <rect x="96" y="46" width="10" height="8" rx="4"/>
+    <rect x="20" y="98" width="12" height="8" rx="4"/>
+  </g>
+
+  <!-- 放大镜镜片 -->
+  <circle cx="56" cy="54" r="30" fill="url(#lens)"/>
+
+  <!-- 镜内:清晰的 token 方块 -->
+  <g clip-path="url(#lensClip)">
+    <rect x="36" y="40" width="22" height="11" rx="5.5" fill="#fbbf24"/>
+    <rect x="62" y="40" width="14" height="11" rx="5.5" fill="#34d399"/>
+    <rect x="36" y="57" width="13" height="11" rx="5.5" fill="#60a5fa"/>
+    <rect x="53" y="57" width="23" height="11" rx="5.5" fill="#f472b6"/>
+  </g>
+
+  <!-- 镜框与手柄 -->
+  <circle cx="56" cy="54" r="30" fill="none" stroke="#ffffff" stroke-width="7"/>
+  <line x1="78" y1="76" x2="100" y2="98" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+</svg>

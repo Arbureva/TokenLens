@@ -1,0 +1,20 @@
+<idea-plugin>
+    <id>com.tokenlens</id>
+    <name>TokenLens</name>
+    <vendor>local-user</vendor>
+    <description><![CDATA[
+        <b>选中即透视</b> —— 状态栏实时显示选区的 LLM token 数。<br/>
+        支持 o200k_base(GPT-4o/4.1)与 cl100k_base(GPT-4/3.5)词表切换,
+        多选区合并计数,中英文混排精确。写 Prompt、控上下文预算、
+        估 API 费用的必备小工具。点击状态栏项即可切换词表。
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <statusBarWidgetFactory
+            id="TokenLensWidget"
+            implementation="com.tokenlens.TokenLensWidgetFactory"
+            order="first"/>
+    </extensions>
+</idea-plugin>
